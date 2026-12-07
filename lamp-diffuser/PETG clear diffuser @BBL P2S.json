@@ -1,0 +1,39 @@
+{
+    "filament_extruder_variant": [
+        "Direct Drive Standard",
+        "Direct Drive High Flow",
+        "Direct Drive E3D High Flow"
+    ],
+    "filament_settings_id": [
+        "PETG clear diffuser"
+    ],
+    "from": "User",
+    "inherits": "Generic PETG @BBL P2S",
+    "name": "PETG clear diffuser",
+    "nozzle_temperature": [
+        "240",
+        "nil",
+        "nil"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "245",
+        "nil",
+        "nil"
+    ],
+    "fan_min_speed": [
+        "20"
+    ],
+    "fan_max_speed": [
+        "40"
+    ],
+    "close_fan_the_first_x_layers": [
+        "3"
+    ],
+    "overhang_fan_threshold": [
+        "10%"
+    ],
+    "overhang_fan_speed": [
+        "100"
+    ],
+    "version": "2.9.0.83"
+}

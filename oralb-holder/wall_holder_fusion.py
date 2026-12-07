@@ -88,8 +88,8 @@ CORD_SLOT_W, CORD_SLOT_Z0 = 6.0, 3.2
 TONGUE_X0, TONGUE_T = 23.65, 1.6    # tongue inner face (from the peg axis) and thickness
 TONGUE_HALF_W = 5.0
 TONGUE_SLIT = 0.8
-HOOK_TIP = 22.63            # the charger is about 22.8 here: ~0.15 mm of squeeze, 0.7 mm to snap past
-HOOK_Z = 14.1               # hook tip above the plate; underside and top are 45° ramps of 1 mm
+HOOK_TIP = 21.9             # 1.75 mm proud of the tongue: the first print's hooks (22.63) never touched the charger
+HOOK_Z = 14.1               # hook tip above the plate; underside and top are 45° ramps
 
 # dovetail rails on the base (vertical), grooves in posts inside the cover's back corners
 RAIL_X = W / 2 - T - 5.0    # rail centre line
@@ -134,7 +134,7 @@ CLIP_LIP_T = 1.2
 CLIP_GAP = 0.5               # clips stop this far short of the wall
 # the upper hooks sit outboard of the wall plate (±90), so the base still lifts off it
 T_HOOKS = [(-100.0, 95.0), (-45.0, 65.0), (45.0, 65.0), (100.0, 95.0)]   # x, z of each T-hook
-T_STEM, T_CAP, T_HEIGHT = 3.0, 10.0, 10.0
+T_STEM, T_CAP, T_HEIGHT = 3.0, 10.0, 14.0     # the underside is a 45° ramp, so the base prints standing
 
 # wall plate (after the original holder's): screwed to the wall, three vertical dovetail grooves
 # in its front, open at the top and closed at the bottom. Three dovetail tongues on the back of
@@ -477,8 +477,9 @@ def run(_context: str):
             s.name = f"Tongue x{xs + sx * TONGUE_X0:+.0f}"
             z0, zh = PLATE_T - 0.5, PLATE_T + HOOK_Z
             xi, xo, xt = xs + sx * TONGUE_X0, xs + sx * (TONGUE_X0 + TONGUE_T), xs + sx * HOOK_TIP
-            poly(s, [(xi, Y_PEG, z0), (xo, Y_PEG, z0), (xo, Y_PEG, zh + 1), (xi, Y_PEG, zh + 1),
-                     (xt, Y_PEG, zh), (xi, Y_PEG, zh - 1)])
+            rr = TONGUE_X0 - HOOK_TIP          # 45° ramps as tall as the hook stands proud
+            poly(s, [(xi, Y_PEG, z0), (xo, Y_PEG, z0), (xo, Y_PEG, zh + rr), (xi, Y_PEG, zh + rr),
+                     (xt, Y_PEG, zh), (xi, Y_PEG, zh - rr)])
             ei = feats.extrudeFeatures.createInput(s.profiles.item(0), JOIN)
             ei.setSymmetricExtent(V(2 * TONGUE_HALF_W), True)
             ei.participantBodies = [base]
@@ -491,6 +492,11 @@ def run(_context: str):
         poly(sk, [(xr - RAIL_A / 2, BW1 + 0.5, RAIL_Z0), (xr + RAIL_A / 2, BW1 + 0.5, RAIL_Z0),
                   (xr + RAIL_B / 2, BW1 - RAIL_H, RAIL_Z0), (xr - RAIL_B / 2, BW1 - RAIL_H, RAIL_Z0)])
     extrude(all_profiles(sk), RAIL_TOP - RAIL_Z0, JOIN, base)
+    # the rail ends are cut at 45°, rising from the wall, so they print without overhang
+    for sx in (-1, 1):
+        d = RAIL_H + 0.5
+        yz_extrude([(BW1, RAIL_Z0 - 0.01), (BW1 - d, RAIL_Z0 - 0.01), (BW1 - d, RAIL_Z0 + d)],
+                   sx * RAIL_X, RAIL_B + 2, CUT, base)
     zt = RAIL_TOP * C
     edges = adsk.core.ObjectCollection.create()
     for e in base.edges:
@@ -525,6 +531,22 @@ def run(_context: str):
         poly(sk, [(x - HEAD_R - 1, BW1 - 0.01, z), (x + HEAD_R + 1, BW1 - 0.01, z),
                   (x + HEAD_R + 1, BW1 - 10, z), (x - HEAD_R - 1, BW1 - 10, z)])
     extrude(all_profiles(sk), HEAD_R + 1 - PIN_R, CUT, base)
+    zf = CLAMP_Z - PIN_R
+    y_pin_end = PIN_CONE_Y - (HEAD_R - PIN_R) - HEAD_LEN
+    for x in CLAMP_XS:
+        run_y = (BW1 + 0.5) - y_pin_end
+        # the wedge runs up to the pin axis, so the shank and the wedge are one solid
+        yz_extrude([(BW1 + 0.5, zf - run_y), (BW1 + 0.5, CLAMP_Z), (y_pin_end, CLAMP_Z), (y_pin_end, zf)],
+                   x, SLOT_W - 0.6, JOIN, base)
+    # the head's flat underside beyond the wedge is roofed off at 45° to each side
+    s = comp.sketches.add(XZ)
+    s.name = "Clamp head roofs"
+    w = (SLOT_W - 0.6) / 2
+    for x in CLAMP_XS:
+        for sx in (-1, 1):
+            a, b = x + sx * w, x + sx * (HEAD_R + 0.5)
+            poly(s, [(a, 0, zf - 0.01), (b, 0, zf - 0.01), (b, 0, zf + HEAD_R + 0.5 - w)])
+    xz_extrude(all_profiles(s), CUT, -BW1 + 0.01, -(y_pin_end - BW1) + 1, base)
 
     # gussets plate-to-wall
     for x in GUSSET_XS:
@@ -565,6 +587,8 @@ def run(_context: str):
         poly(sk, [(x - a, BW0 - 0.5, z), (x + a, BW0 - 0.5, z), (x + a, y_lip, z), (x + b, y_lip, z),
                   (x + b, y_out, z), (x - b, y_out, z), (x - b, y_lip, z), (x - a, y_lip, z)])
         extrude(sk.profiles.item(0), T_HEIGHT, JOIN, base)
+        rise = y_out - BW0
+        yz_extrude([(BW0, z - 0.01), (y_out + 0.1, z - 0.01), (y_out + 0.1, z + rise + 0.1)], x, T_CAP + 1, CUT, base)
 
     # dovetail tongues on the back of the back wall, for the wall plate's grooves
     c = MOUNT_CLEAR
@@ -577,6 +601,11 @@ def run(_context: str):
         poly(sk, [(x - a0, BW0 - 0.5, z_t0), (x + a0, BW0 - 0.5, z_t0), (x + a0, BW0, z_t0),
                   (x + a1, y_tip, z_t0), (x - a1, y_tip, z_t0), (x - a0, BW0, z_t0)])
     extrude(all_profiles(sk), z_t1 - z_t0, JOIN, base)
+    # their undersides rise at 45° toward the wall; the plate's groove floors match
+    for x in MOUNT_GROOVE_XS:
+        d = GROOVE_DEPTH + 0.5
+        yz_extrude([(BW0, z_t0 - 0.01), (BW0 + d, z_t0 - 0.01), (BW0 + d, z_t0 + d)], x,
+                   GROOVE_A + 2 * GROOVE_DEPTH + 2, CUT, base)
 
     # =================================================================================
     # Wall plate
@@ -593,6 +622,12 @@ def run(_context: str):
         poly(sk, [(x - a0, BW0 - 1, z), (x + a0, BW0 - 1, z), (x + a0, BW0, z),
                   (x + a1, BW0 + GROOVE_DEPTH, z), (x - a1, BW0 + GROOVE_DEPTH, z), (x - a0, BW0, z)])
     extrude(all_profiles(sk), MOUNT_H, CUT, plate)
+    # groove floors rise at 45° toward the wall, matching the tongues' undersides
+    zf0 = MOUNT_Z0 + GROOVE_FLOOR
+    for x in MOUNT_GROOVE_XS:
+        yz_extrude([(BW0, zf0 - 0.01), (BW0 + GROOVE_DEPTH + 0.01, zf0 - 0.01),
+                    (BW0 + GROOVE_DEPTH + 0.01, zf0 + GROOVE_DEPTH)], x,
+                   GROOVE_A + 2 * GROOVE_DEPTH + 1, JOIN, plate)
     # countersunk screw holes
     s = comp.sketches.add(XZ)
     s.name = "Plate screws"

@@ -55,6 +55,10 @@ GRIP_X1 = -24.0        # lens-side edge of the grip
 COL_L_Z = (1.5, 27.0)  # grip-side side plate
 UPRIGHT_L_Z = (11.0, 17.5)
 COL_R_Z = (27.0, 40.0)  # right-hand column
+# rear outer corner under the grip: one vertical bevel plane from the side face to the rear
+# face (bottom view of the product photo, ~48 deg), running up the side plate's rear edge too
+REAR_BEVEL = ((X_L, 4.4), (-53.8, FRAME_Z[0]))
+STRAP_Z = (9.5, 21.5)  # strap slot on the grip side, out through the bottom
 
 # ----------------------------------------------------------------------------- helpers
 def _p3(axis, u, v, w):
@@ -151,8 +155,8 @@ def base():
     end = sbox(PLATE_X0 - 2, X_R, *PLATE_Z)
     plate = plate & (rounded_prism(end, 'y', Y_BOT - 1, 1, 3.0))
     # frame under the grip (the grip itself sits on its front part)
-    fr = sbox(X_L, PLATE_X0 + 1, *FRAME_Z).difference(
-        SPoly([(X_L - 1, -1.5), (X_L - 1, FRAME_Z[0] - 1), (-57.0, FRAME_Z[0] - 1)]))
+    fr = SPoly([REAR_BEVEL[0], (X_L, FRAME_Z[1]), (PLATE_X0 + 1, FRAME_Z[1]),
+                (PLATE_X0 + 1, FRAME_Z[0]), REAR_BEVEL[1]])
     frame = rounded_prism(fr, 'y', Y_BOT, 0.0, 3.0)
     return plate + frame
 
@@ -227,7 +231,14 @@ def cuts():
     c.append(rounded_prism(SPoly([(34, 27), (58, 27), (62, 31), (62, 35), (34, 35)]), 'y', Y_BOT - 1, pk, 1.5))
     c.append(rounded_prism(sbox(36.0, 70.0, 20.3, 23.3), 'y', Y_BOT - 1, Y_BOT + 2.6, 1.4))    # key shank
     c.append(rounded_prism(SPoly([(63.5, 3), (72, 3), (72, 30), (66, 30)]), 'y', Y_BOT - 1, Y_BOT + 2.6, 2.0))
-    c.append(slot(3.2, 'x', (X_L, -4.5, 12.5), (X_L, -4.5, 24.5), 20))      # strap slot, grip frame
+    # strap slot: in through the side under the grip, out through the bottom, round a 2.5 mm bar
+    c.append(slot(3.2, 'x', (-66.0, -4.5, STRAP_Z[0] + 1.6), (-66.0, -4.5, STRAP_Z[1] - 1.6), 16))
+    c.append(rounded_prism(sbox(-61.5, -57.5, *STRAP_Z), 'y', Y_BOT - 1, -2.9, 1.9))
+    for x0, x1 in ((-47.0, -34.5), (-33.0, -22.0)):        # reliefs along the rear bottom edge
+        c.append(rounded_prism(sbox(x0, x1, FRAME_Z[0] - 1, -4.3), 'y', Y_BOT - 1, Y_BOT + 1.0, 0.8))
+    (bx0, bz0), (bx1, bz1) = REAR_BEVEL                     # rear bevel up the side plate's edge
+    sl = (bz0 - bz1) / (bx1 - bx0)
+    c.append(prism([(bx0 - 2, bz0 + 2 * sl), (bx0 - 2, bz1 - 2), (bx1 + 2 / sl, bz1 - 2)], 'y', Y_BOT - 1, 63.0))
 
     # --- grip-side plate: side lock, M2.5, 1/4"-20 x3, ARRI 3/8"-16 with pin holes
     zc = 20.5

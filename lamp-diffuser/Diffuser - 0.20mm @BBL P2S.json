@@ -1,0 +1,26 @@
+{
+    "type": "process",
+    "name": "Diffuser - 0.20mm @BBL P2S",
+    "inherits": "0.20mm Standard @BBL P2S",
+    "from": "User",
+    "is_custom_defined": "0",
+    "version": "02.09.00.74",
+    "print_settings_id": "Diffuser - 0.20mm @BBL P2S",
+    "layer_height": "0.2",
+    "initial_layer_print_height": "0.2",
+    "bottom_shell_layers": "3",
+    "bottom_shell_thickness": "0",
+    "top_shell_layers": "2",
+    "top_shell_thickness": "0",
+    "sparse_infill_pattern": "honeycomb",
+    "sparse_infill_density": "12%",
+    "sparse_infill_line_width": "0.45",
+    "infill_direction": "45",
+    "wall_loops": "2",
+    "seam_position": "back",
+    "enable_support": "0",
+    "brim_type": "auto_brim",
+    "compatible_printers": [
+        "Bambu Lab P2S 0.4 nozzle"
+    ]
+}

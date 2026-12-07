@@ -12,6 +12,9 @@ and how to print it.
 | [`naruto/`](naruto/) | 120 mm Naruto figurine | PLA |
 | [`sherlock/`](sherlock/) | 75 mm Sherlock bust on a podium | PLA |
 | [`skeleton/`](skeleton/) | Print-in-place skeleton plate, 100 / 70 / 50 % | PLA |
+| [`egg-tray/`](egg-tray/) | Six-egg 2 × 3 tray matching a scanned eight-egg tray | PLA / PETG |
+| [`knife-sharpener/`](knife-sharpener/) | Roller knife sharpener: body with press-fit 6202 bearings, two snap-in rollers and a 15° / 20° angle block | PETG |
+| [`rat-house/`](rat-house/) | Winter house for two rats under the cage ladder, 254 × 203 mm: snow-block walls, a snap-on fish-scale roof, a brick vent with a mushroom cap and a door arch, pressed together; printed bolts and wing nuts fix it to the cage | PETG, PLA roof |
 | [`bed-lamp-mount/`](bed-lamp-mount/) | Lamp arm with a Ø22 ball joint and a clamp for a 32 mm bed headboard: arm, clamp frame, socket nut, bolt and pad (Bambu P2S profile) | PETG |
 | [`sony-a7c-cage/`](sony-a7c-cage/) | Cage for the Sony a7C after the SmallRig 3212, and its grip on a bottom plate | PETG / TPU |
 

@@ -20,3 +20,9 @@ citroen-cold-air-intake/print/Part1_v25_B2_with_prop.stl
 # Derived from a downloaded third-party file (grip_a7c.stl); rebuilt by platform_hybrid.py
 sony-a7c-cage/a7c_plate.json
 sony-a7c-cage/a7c_plate_trimmed.stl
+sony-a7c-cage/a7c_original_aligned.stl
+sony-a7c-cage/a7c_original_grip.stl
+
+# Blender backups; the cage scene with the third-party camera model (rebuilt by cage_blender.py)
+*.blend1
+sony-a7c-cage/a7c_cage_with_camera.blend
