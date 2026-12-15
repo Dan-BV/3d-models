@@ -14,6 +14,7 @@ and how to print it.
 | [`skeleton/`](skeleton/) | Print-in-place skeleton plate, 100 / 70 / 50 % | PLA |
 | [`bed-lamp-mount/`](bed-lamp-mount/) | Lamp arm with a Ø22 ball joint and a clamp for a 32 mm bed headboard: arm, clamp frame, socket nut, bolt and pad (Bambu P2S profile) | PETG |
 | [`sony-a7c-cage/`](sony-a7c-cage/) | Cage for the Sony a7C after the SmallRig 3212, and its grip on a bottom plate | PETG / TPU |
+| [`snowflake/`](snowflake/) | 26 × 29 mm snowflake ornament from a snowflake chain, with hanging loops lying on the bed; a variant with rings on the ray tips | PLA |
 
 [`tools/cura_slice/`](tools/cura_slice/) is the CuraEngine harness used to check profiles and supports.
 
