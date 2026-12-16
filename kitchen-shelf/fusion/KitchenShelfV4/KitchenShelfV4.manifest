@@ -1,0 +1,10 @@
+{
+	"autodeskProduct":	"Fusion360",
+	"type":	"script",
+	"author":	"",
+	"description":	{
+		"":	"Kitchen shelf v4: three frames, dovetail diagonals, triangle-core plates. Builds the model with history from build_v4.py."
+	},
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true
+}
