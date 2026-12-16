@@ -12,6 +12,10 @@ desktop.ini
 *.tmp
 ~$*
 
+# SolidCraft lock files and backups
+.~*.lock
+*.sc.bak
+
 # Full-resolution STLs are too large for GitHub; the repo has zipped copies (*.stl.zip)
 citroen-cold-air-intake/parts/Part1_mouth_clips.stl
 citroen-cold-air-intake/parts/Part2_bend_tube.stl
