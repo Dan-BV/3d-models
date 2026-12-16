@@ -1,0 +1,32 @@
+{
+    "type": "filament",
+    "from": "User",
+    "instantiation": "true",
+    "name": "Fridge PETG vinty @BBL P2S",
+    "inherits": "Generic PETG @BBL P2S",
+    "filament_settings_id": [
+        "Fridge PETG vinty @BBL P2S"
+    ],
+    "version": "2.5.0.0",
+    "nozzle_temperature": [
+        "245"
+    ],
+    "nozzle_temperature_initial_layer": [
+        "250"
+    ],
+    "fan_min_speed": [
+        "60"
+    ],
+    "fan_max_speed": [
+        "100"
+    ],
+    "slow_down_layer_time": [
+        "15"
+    ],
+    "slow_down_min_speed": [
+        "10"
+    ],
+    "filament_max_volumetric_speed": [
+        "6"
+    ]
+}
