@@ -17,6 +17,7 @@ and how to print it.
 | [`bar-chew-guard/`](bar-chew-guard/) | Snap-on C-section chew guard for a Ø15 wooden bar, 250 mm, plus fit-test rings (Bambu P2S profile) | PETG |
 | [`snowflake/`](snowflake/) | 26 × 29 mm snowflake ornament from a snowflake chain, with hanging loops lying on the bed; a variant with rings on the ray tips | PLA |
 | [`hex-shelf/`](hex-shelf/) | 235 × 250 × 200 mm stand shelf: a plate with 11 × 12 hex holes on three V-braced frames with flat-cut feet, filleted joints, parametric SolidCraft model | PETG |
+| [`cotton-pad-dispenser/`](cotton-pad-dispenser/) | Closed wall dispenser for Ø60 cotton pads: round tube with a bottom dispensing window, mounted with 10 mm silicone tape, and a round push-in lid; parametric SolidCraft model | PETG |
 
 [`tools/cura_slice/`](tools/cura_slice/) is the CuraEngine harness used to check profiles and supports.
 
