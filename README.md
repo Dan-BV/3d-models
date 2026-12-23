@@ -18,6 +18,7 @@ and how to print it.
 | [`snowflake/`](snowflake/) | 26 × 29 mm snowflake ornament from a snowflake chain, with hanging loops lying on the bed; a variant with rings on the ray tips | PLA |
 | [`hex-shelf/`](hex-shelf/) | 235 × 250 × 200 mm stand shelf: a plate with 11 × 12 hex holes on three V-braced frames with flat-cut feet, filleted joints, parametric SolidCraft model | PETG |
 | [`cotton-pad-dispenser/`](cotton-pad-dispenser/) | Closed wall dispenser for Ø60 cotton pads: round tube with a bottom dispensing window, mounted with 10 mm silicone tape, and a round push-in lid; parametric SolidCraft model | PETG |
+| [`bauble-goofy/`](bauble-goofy/) | Goofy-series Christmas bauble with two movable eyes, by AGo3D: Bambu Studio project, three single-colour plates for a printer without AMS | PLA |
 
 [`tools/cura_slice/`](tools/cura_slice/) is the CuraEngine harness used to check profiles and supports.
 
