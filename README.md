@@ -19,6 +19,7 @@ and how to print it.
 | [`hex-shelf/`](hex-shelf/) | 235 × 250 × 200 mm stand shelf: a plate with 11 × 12 hex holes on three V-braced frames with flat-cut feet, filleted joints, parametric SolidCraft model | PETG |
 | [`cotton-pad-dispenser/`](cotton-pad-dispenser/) | Closed wall dispenser for Ø60 cotton pads: round tube with a bottom dispensing window, mounted with 12 mm silicone tape, and a round push-in lid; parametric SolidCraft model | PETG |
 | [`bauble-goofy/`](bauble-goofy/) | Goofy-series Christmas bauble with two movable eyes, by AGo3D: Bambu Studio project, three single-colour plates for a printer without AMS | PLA |
+| [`tree-goofy-2/`](tree-goofy-2/) | Christmas tree companion to the Goofy bauble: movable eyes, raised hands, the same cap; parametric Blender script | PLA |
 
 [`tools/cura_slice/`](tools/cura_slice/) is the CuraEngine harness used to check profiles and supports.
 
